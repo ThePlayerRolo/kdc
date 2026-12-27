@@ -91,6 +91,10 @@ public:
     template <typename T, typename P1, typename P2>
     static T *NewObj(P1 param1, P2 param2);
 
+    static void SetAllocator(MEMAllocator* allocator) {
+        mspAllocator = allocator;
+    }
+
     static MEMAllocator *mspAllocator;
 };
 
