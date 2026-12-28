@@ -4,6 +4,7 @@
 #include "g3d/ResFileRepository.hpp"
 #include "scn/step/Context.hpp"
 #include "scn/step/core/SphereAccessor.hpp"
+#include "scn/step/core/MintManager.hpp"
 #include "scn/step/debug/GeneralDrawer.hpp"
 #include "scn/step/debug/ObjInfoRepos.hpp"
 #include "scn/step/debug/ShowGrid.hpp"
@@ -20,7 +21,6 @@ namespace scn { namespace step {
         class SceneChanger { };
         class G3DRootSet { };
         class AreaLightManager { };
-        class MintManager { };
         class PermSoundSE { };
         class AreaOperation { };
         class BGMController { };
@@ -142,6 +142,9 @@ public:
     spstop::Manager* superStopManager();
     debug::GeneralDrawer* debugGeneralDrawer();
     debug::ObjInfoRepos* debugObjInfoRepos();
+
+    // NOTE: Is merged into scn::challengetitle::Component::bgPlate()
+    core::MintManager* mintManager();
 private:
     /* 0x00 */ ScopedPtr<Context> mContext;
     /* 0x04 */ ScopedPtr<map::DataFile> mDataFile;

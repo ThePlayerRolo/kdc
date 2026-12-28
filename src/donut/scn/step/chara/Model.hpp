@@ -12,6 +12,9 @@ namespace scn { namespace step { namespace chara {
     public:
         /* 0x08 */ virtual ~Model();
 
+        void reqScript(u32);
+        bool isAllEnd() const;
+
         gobj::Anim* anim();
     public:
         STRUCT_FILL(0x368);

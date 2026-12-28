@@ -34,15 +34,15 @@ namespace util {
     template <typename T, int S>
     class StateChanger : public StateChangerBase {
     public:
+        StateChanger() { }
+
         /* 0x08 */ virtual ~StateChanger() { }
 
         template <typename St, typename B>
-        void setNextState(B) {
+        void setNextState(B b) {
             onSetNextStateFactory();
 
-            if (&_10 != nullptr) {
-                _10 = StateFactoryArg1<IState, St, B>(_90);
-            }
+            new (&_10) StateFactoryArg1<IState, St, B>(&_90[0], b);
             mStateFactory = &_10;
         }
 
@@ -50,7 +50,7 @@ namespace util {
         void setNextState(B, P);
     public:
         StateFactory<IState> _10;
-        void* _90;
+        util::IState _90[256];
     };
 }
 

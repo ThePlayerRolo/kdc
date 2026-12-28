@@ -1,6 +1,7 @@
 #ifndef DONUT_UTIL_STATE_FACTORY_HPP
 #define DONUT_UTIL_STATE_FACTORY_HPP
 
+#include "util/IState.hpp"
 #include <types.h>
 
 namespace util {
@@ -8,6 +9,7 @@ namespace util {
     template <typename T>
     class StateFactory {
     public:
+
         StateFactory(void* pState) : mState((T*)pState) { }
         //NOTE: Merged into scn::IScene::`IScene()
         /* 0x08 */ virtual ~StateFactory() { }
@@ -18,17 +20,14 @@ namespace util {
 
     //TODO: This is absolute pain and the worst part is, ITS USED THROUGHOUT ALL OF THE SCN CODE
     template <typename T, typename S, typename O>
-    class StateFactoryArg1 : public StateFactory<T> {
+    class StateFactoryArg1 : public StateFactory<util::IState> {
     public:
-        StateFactoryArg1(void* pState) : StateFactory<T>(pState) {
+        StateFactoryArg1(void* pState, O owner) : StateFactory<util::IState>(pState), _8(owner) {
 
         }
         virtual ~StateFactoryArg1() { }
         virtual T* create() {
-            if (mState != nullptr) {
-                new S(_8);
-            }
-
+            new (mState) S(_8);
         }
     public:
         /* 0x08 */ O _8;

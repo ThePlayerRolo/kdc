@@ -2743,6 +2743,14 @@ donut/scn/step/chara/Shake.cpp:
 	.rodata     start:0x80417988 end:0x80417A20
 	.sdata2     start:0x80560D48 end:0x80560D60
 
+donut/scn/step/enemy/BrainBase.cpp:
+	.text       start:0x8027EE14 end:0x8027EE94
+	.data       start:0x80470540 end:0x80470560
+
+donut/scn/step/enemy/BrainCtrl.cpp:
+	.text       start:0x8027EE94 end:0x8027F0F0
+	.data       start:0x80470560 end:0x80470578
+
 donut/scn/step/enemy/CustomBase.cpp:
 	.text       start:0x80281E20 end:0x80281FBC
 	.data       start:0x80471B80 end:0x80471BD8
@@ -2770,6 +2778,9 @@ donut/scn/step/enemy/SuperStop.cpp:
 	.text       start:0x8028DF54 end:0x8028E0D4
 	.data       start:0x80472C60 end:0x80472C78
 
+donut/scn/step/enemy/Utility.cpp:
+	.text       start:0x8028E0D4 end:0x8028FE54
+
 donut/scn/step/enemy/damage/StateDeadInWater.cpp:
 	.text       start:0x802AA9B4 end:0x802AAF74
 	.data       start:0x80475D20 end:0x80475D40
@@ -2788,6 +2799,10 @@ donut/scn/step/enemy/waddledoo/ModelDesc.cpp:
 	.bss        start:0x80552290 end:0x80552328
 	.sdata      start:0x8055A398 end:0x8055A400
 	.sbss       start:0x8055DB98 end:0x8055DBA0
+
+donut/scn/step/enemy/waddledoo/StateAttack.cpp:
+	.text       start:0x802EFC4C end:0x802EFCB8
+	.data       start:0x8047E7D0 end:0x8047E7F0
 
 donut/scn/step/block/BlockInfo.cpp:
 	.text       start:0x80300700 end:0x80300760

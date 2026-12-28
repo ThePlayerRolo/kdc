@@ -17,17 +17,24 @@ namespace scn { namespace step {
     }
 
     namespace enemy {
+    class BrainCtrl;
 
     class Enemy {
     public:
         ~Enemy();
 
+        // NOTE: Is Merged into GKI_getfirst
+        Component* comp();
+        // NOTE: Is merged into GKI_getfirst
+        const Component* comp() const;
+
         step::chara::Model* model();
         gobj::FootState* footState();
         util::StateChanger<scn::step::enemy::IState, 256>* stateChanger();
+        BrainCtrl* brainCtrl();
 
     public:
-        Component *mComponent; 
+        /* 0x00 */ Component *mComponent;
     };
 
 }}};
