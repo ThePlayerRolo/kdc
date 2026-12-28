@@ -14,14 +14,21 @@ namespace mintvm {
     class MintSetting : public ExplicitSingleton<MintSetting> {
     public:
         DECL_MINTVM_EXPLICIT_SINGLETON(MintSetting)
-        typedef void(*Unk18Callback)();
+        typedef void(*HaltCallback)();
         typedef void (*MessageCallback)(MintMsgKind, const char*, const char*);
 
         MintSetting();
+        ~MintSetting();
+
+        void verify();
+        void dump(); // unused
+
+        static void messageCallbackDefault(MintMsgKind msgKind, const char*, const char*);
+        static const char* messageKindString(MintMsgKind msgKind);
     public :
-        /* 0x00 */ MintAllocator m_0;
-        /* 0x0C */ MintAllocator m_C;
-        /* 0x18 */ Unk18Callback m_18;
+        /* 0x00 */ MintAllocator mVmAllocator;
+        /* 0x0C */ MintAllocator mRunAllocator;
+        /* 0x18 */ HaltCallback mHaltFn;
         /* 0x1C */ s32 m_1C;
         /* 0x20 */ MessageCallback mMessageCallback;
     };

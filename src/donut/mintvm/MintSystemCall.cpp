@@ -1,4 +1,5 @@
 #include "mintvm/MintSystemCall.hpp"
+#include "mintvm/MintSetting.hpp"
 #include <stdio.h>
 
 namespace mintvm {
@@ -15,7 +16,7 @@ namespace mintvm {
         }
 
         void halt() {
-            MintSetting::Instance->m_18();
+            MintSetting::Instance->mHaltFn();
         }
 
         void messageHandler(MintMsgKind kind, const char* pMsg, const char* param_3) {
