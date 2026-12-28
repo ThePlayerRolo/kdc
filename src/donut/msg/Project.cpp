@@ -8,7 +8,7 @@ Project::Project(mem::IAllocator& rAllocator, const char* pFilename)
     : mFileLoader()
     , mProjectInfo(nullptr)
 {
-    mFileLoader.load(hel::common::FixedStringIN<char, 80>::FromFormat("msg/%s.msbp", pFilename).str(),
+    mFileLoader.load(hel::common::FixedString<80>::FromFormat("msg/%s.msbp", pFilename).str(),
     rAllocator, false, nullptr);
 
     mProjectInfo = LMS_InitProject(mFileLoader.data().mStartAddress);

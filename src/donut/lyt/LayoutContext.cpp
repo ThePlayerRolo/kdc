@@ -3,9 +3,9 @@
 #include "mem/Memory.hpp"
 
 namespace lyt {
-    LayoutContext::LayoutContext(const char* param_1, const char* param_2, mem::IAllocator& rAllocator)
-        : _0(param_1)
-        , _40(param_2)
+    LayoutContext::LayoutContext(const char* pArchiveFilePath, const char* pLayoutFileName, mem::IAllocator& rAllocator)
+        : mArchiveFilePath(pArchiveFilePath)
+        , mLayoutFileName(pLayoutFileName)
         , mAllocator(rAllocator)
     { }
 

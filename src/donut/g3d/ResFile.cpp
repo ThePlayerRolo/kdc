@@ -2,11 +2,11 @@
 #pragma peephole off
 
 #include "g3d/ResFile.hpp"
-#include <hel/common/FixedStringIN.hpp>
+#include <hel/common/FixedString.hpp>
 
 namespace g3d {
     ResFile::ResFile(const char* pFileName, bool param_2)
-        : mFileAccessor(hel::common::FixedStringIN<char, 80>::FromFormat("g3d/%s.brres.cmp", pFileName).str(), true)
+        : mFileAccessor(hel::common::FixedString<80>::FromFormat("g3d/%s.brres.cmp", pFileName).str(), true)
         , mResAccessor()
     {
         if (mFileAccessor.isLoaded()) {

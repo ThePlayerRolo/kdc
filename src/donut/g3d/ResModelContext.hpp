@@ -2,7 +2,7 @@
 #define DONUT_G3D_RES_MODEL_CONTEXT_HPP
 
 #include "g3d/ResFileAccessor.hpp"
-#include <hel/common/FixedStringIN.hpp>
+#include <hel/common/FixedString.hpp>
 
 namespace g3d {
     class ResFileAccessor;
@@ -14,7 +14,7 @@ namespace g3d {
 
     public:
         /* 0x00 */ ResFileAccessor mResFile;
-        /* 0x04 */ hel::common::FixedStringIN<char, 40> mModelName;
+        /* 0x04 */ hel::common::FixedString<40> mModelName;
     };
 }
 

@@ -8,6 +8,6 @@ namespace g3d {
 
     ResModelContext::ResModelContext(const ResFileAccessor& rResFile, const char* pModelName)
     : mResFile(rResFile)
-    , mModelName(hel::common::FixedStringIN<char, 40>::FromFormat("%s", pModelName))
+    , mModelName(hel::common::FixedString<40>::FromFormat("%s", pModelName))
     { }
 }
