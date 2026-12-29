@@ -14,7 +14,6 @@ public:
     ~BlockAttackResult();
 private:
     /* 0x000 */ hel::common::MutableArray<step::block::BlockInfo, 64> mBlockInfos;
-    /* 0x300 */ int m_300;
     /* 0x304 */ hel::common::MutableArray<bool, 64> mEnabled; // probably
 };
 
