@@ -10,14 +10,14 @@ namespace scn { namespace step { namespace enemy {
 class SuperStop : public scn::step::spstop::IEventReceiver
 {
 public:
-    SuperStop(Enemy &rEnemy);
+    SuperStop(Enemy &rObj);
     virtual ~SuperStop();
-    
+
     void onObjCollReactHit();
     virtual inline void onSuperStopStarted(const scn::step::spstop::Manager &rManager);
     virtual void onSuperStopFinished(const scn::step::spstop::Manager &rManager);
 private:
-    /* 0x4 */ Enemy *mEnemy;
+    /* 0x4 */ Enemy& mObj;
     /* 0x8 */ bool m_8;
 };
 

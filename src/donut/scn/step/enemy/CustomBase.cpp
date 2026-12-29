@@ -25,8 +25,7 @@ namespace scn { namespace step { namespace enemy {
 
     // https://decomp.me/scratch/N4Lky
     bool CustomBase::onInWater() {
-        util::StateChanger<scn::step::enemy::IState, 256>* stateChanger = mObj.stateChanger();
-        stateChanger->setNextState<damage::StateDeadInWater, Enemy*>(&mObj);
+        mObj.stateChanger()->setNextState<damage::StateDeadInWater, Enemy*>(&mObj);
 
         return true;
     }

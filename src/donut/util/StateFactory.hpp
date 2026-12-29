@@ -5,7 +5,6 @@
 #include <types.h>
 
 namespace util {
-     //TODO: This is absolute pain and the worst part is, ITS USED THROUGHOUT ALL OF THE SCN CODE
     template <typename T>
     class StateFactory {
     public:
@@ -13,24 +12,23 @@ namespace util {
         StateFactory(void* pState) : mState((T*)pState) { }
         //NOTE: Merged into scn::IScene::`IScene()
         /* 0x08 */ virtual ~StateFactory() { }
-        /* 0x0C */ virtual T* create() { }
+        /* 0x0C */ virtual T* create() = 0;
     public:
         /* 0x04 */ T* mState;
     };
 
-    //TODO: This is absolute pain and the worst part is, ITS USED THROUGHOUT ALL OF THE SCN CODE
-    template <typename T, typename S, typename O>
+    template <typename T, typename S, typename Arg1>
     class StateFactoryArg1 : public StateFactory<util::IState> {
     public:
-        StateFactoryArg1(void* pState, O owner) : StateFactory<util::IState>(pState), _8(owner) {
+        inline StateFactoryArg1(void* pState, Arg1 arg1) : StateFactory<util::IState>(pState), mArg1(arg1) { }
 
-        }
         virtual ~StateFactoryArg1() { }
         virtual T* create() {
-            new (mState) S(_8);
+            return new (mState) S(mArg1);
         }
+
     public:
-        /* 0x08 */ O _8;
+        /* 0x08 */ Arg1 mArg1;
     };
 }
 

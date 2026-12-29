@@ -2781,6 +2781,13 @@ donut/scn/step/enemy/SuperStop.cpp:
 donut/scn/step/enemy/Utility.cpp:
 	.text       start:0x8028E0D4 end:0x8028FE54
 
+donut/scn/step/enemy/common/BrainFly.cpp:
+	.text       start:0x80291244 end:0x8029133C
+	.data       start:0x80472F08 end:0x80472F28
+
+donut/scn/step/enemy/common/StateFly.cpp:
+	.text       start:0x80292078 end:0x80292204
+
 donut/scn/step/enemy/damage/StateDeadInWater.cpp:
 	.text       start:0x802AA9B4 end:0x802AAF74
 	.data       start:0x80475D20 end:0x80475D40

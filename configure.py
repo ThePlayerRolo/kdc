@@ -1426,6 +1426,10 @@ config.libs = [
             Object(Equivalent, "donut/scn/step/enemy/StateBase.cpp", extra_cflags=["-O3,s"]),
             Object(NonMatching, "donut/scn/step/enemy/SuperStop.cpp"),
             Object(NonMatching, "donut/scn/step/enemy/Utility.cpp", extra_cflags=["-O3,s"]),
+
+            Object(NonMatching, "donut/scn/step/enemy/common/BrainFly.cpp", extra_cflags=["-O3,s"]),
+            Object(NonMatching, "donut/scn/step/enemy/common/StateFly.cpp", extra_cflags=["-O3,s"]),
+
             Object(NonMatching, "donut/scn/step/enemy/damage/StateDeadInWater.cpp", extra_cflags=["-O3,s"]),
 
             Object(Equivalent, "donut/scn/step/enemy/waddledoo/Custom.cpp", extra_cflags=["-O3,s"]),

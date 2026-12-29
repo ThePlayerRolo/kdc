@@ -8,7 +8,5 @@ extern util::IStateCallback callback;
 namespace scn { namespace step { namespace enemy {
     namespace Utility {
 
-        void test() {
-        }
     }
 }}}

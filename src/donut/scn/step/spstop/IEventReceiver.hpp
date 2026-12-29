@@ -1,17 +1,17 @@
 #ifndef DONUT_SCN_STEP_SPSTOP_IEVENTRECEIVER_HPP
 #define DONUT_SCN_STEP_SPSTOP_IEVENTRECEIVER_HPP
 
-/* clang-format off */
-
 namespace scn { namespace step { namespace spstop {
 
 class Manager;
 
-class IEventReceiver
-{
+class IEventReceiver {
 public:
-    /* 0x8 */ virtual void onSuperStopStarted(const Manager &rManager);
-    /* 0xC */ virtual void onSuperStopFinished(const Manager &rManager);
+    // NOTE: Is Merged into scn::IScene::~IScene
+    /* 0x08 */ virtual ~IEventReceiver();
+
+    /* 0x0C */ virtual void onSuperStopStarted(const Manager &rManager) = 0;
+    /* 0x10 */ virtual void onSuperStopFinished(const Manager &rManager) = 0;
 };
 
 }}}
