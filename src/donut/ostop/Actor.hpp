@@ -35,7 +35,7 @@ namespace ostop {
     public:
         /* 0x00 */ Manager& mManager;
         /* 0x04 */ u32 mGroupBitFlag;
-        /* 0x08 */ IActorEventReceiver& mEventReceiver;
+        /* 0x08 */ IActorEventReceiver* mEventReceiver;
         /* 0x0C */ bool mIsSpecial;
         /* 0x0D */ bool mStoppedNormal;
         /* 0x0E */ bool mStoppedPowerful;
