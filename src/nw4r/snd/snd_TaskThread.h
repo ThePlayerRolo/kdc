@@ -7,7 +7,7 @@
 
 #include "common.h"
 
-#include <rvl/OS/OSThread.h>
+#include <revolution/OS/OSThread.h>
 
 /*******************************************************************************
  * classes and functions

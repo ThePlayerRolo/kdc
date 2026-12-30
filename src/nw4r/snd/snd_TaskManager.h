@@ -7,7 +7,7 @@
 
 #include "nw4r/snd/snd_Task.h"
 
-#include <rvl/OS/OSThread.h> // OSThreadQueue
+#include <revolution/OS/OSThread.h> // OSThreadQueue
 
 /*******************************************************************************
  * classes and functions

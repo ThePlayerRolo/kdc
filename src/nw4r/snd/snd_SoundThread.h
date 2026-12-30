@@ -12,9 +12,9 @@
 #include "nw4r/ut/ut_algorithm.h" // ut::NonCopyable
 #include "nw4r/ut/ut_LinkList.h"
 
-#include <rvl/OS/OSMessage.h>
-#include <rvl/OS/OSMutex.h>
-#include <rvl/OS/OSThread.h>
+#include <revolution/OS/OSMessage.h>
+#include <revolution/OS/OSMutex.h>
+#include <revolution/OS/OSThread.h>
 
 /*******************************************************************************
  * classes

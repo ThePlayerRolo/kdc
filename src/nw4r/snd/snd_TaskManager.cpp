@@ -17,7 +17,7 @@
 
 #include "nw4r/ut/ut_Lock.h" // ut::AutoInterruptLock
 
-#include <rvl/OS/OSThread.h>
+#include <revolution/OS/OSThread.h>
 
 #include "nw4r/NW4RAssert.hpp"
 

@@ -20,10 +20,10 @@
 
 #include "nw4r/ut/ut_Lock.h" // ut::detail::AutoLock
 
-#include <rvl/OS/OSMessage.h>
-#include <rvl/OS/OSMutex.h>
-#include <rvl/OS/OSThread.h>
-#include <rvl/OS/OSTime.h>
+#include <revolution/OS/OSMessage.h>
+#include <revolution/OS/OSMutex.h>
+#include <revolution/OS/OSThread.h>
+#include <revolution/OS/OSTime.h>
 
 #include "nw4r/NW4RAssert.hpp"
 

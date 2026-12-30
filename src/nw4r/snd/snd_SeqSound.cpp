@@ -24,7 +24,7 @@
 #include "nw4r/ut/ut_FileStream.h"
 #include "nw4r/ut/ut_RuntimeTypeInfo.h"
 
-#include <rvl/DVD/dvd.h> // DVD_ECANCELED
+#include <revolution/DVD/dvd.h> // DVD_ECANCELED
 
 #include "nw4r/NW4RAssert.hpp"
 

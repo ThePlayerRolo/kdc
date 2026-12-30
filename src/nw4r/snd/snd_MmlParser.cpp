@@ -21,7 +21,7 @@
 
 #include "nw4r/ut/ut_algorithm.h"
 
-#include <rvl/OS/OSError.h>
+#include <revolution/OS/OSError.h>
 
 #include "nw4r/NW4RAssert.hpp"
 

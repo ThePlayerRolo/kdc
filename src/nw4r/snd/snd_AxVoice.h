@@ -12,10 +12,10 @@
 
 #include "nw4r/ut/ut_LinkList.h"
 
-#include <rvl/AX/AX.h>
-#include <rvl/AX/AXCL.h>
-#include <rvl/AX/AXAlloc.h> // AXSetVoicePriority
-#include <rvl/AX/AXVPB.h>
+#include <revolution/AX/AX.h>
+#include <revolution/AX/AXCL.h>
+#include <revolution/AX/AXAlloc.h> // AXSetVoicePriority
+#include <revolution/AX/AXVPB.h>
 
 /*******************************************************************************
  * classes and functions

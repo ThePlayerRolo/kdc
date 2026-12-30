@@ -24,7 +24,7 @@
 #include "nw4r/ut/ut_algorithm.h"
 #include "nw4r/ut/ut_Lock.h"
 
-#include <rvl/AX/AXAlloc.h> // AX_MAX_VOLUME
+#include <revolution/AX/AXAlloc.h> // AX_MAX_VOLUME
 
 #include "nw4r/NW4RAssert.hpp"
 
