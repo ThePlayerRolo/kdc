@@ -23,11 +23,11 @@
 #include "nw4r/ut/ut_algorithm.h" // ut::Clamp
 #include "nw4r/ut/ut_Lock.h" // ut::AutoInterruptLock
 
-#include <revolution/OS/OSCache.h> // DCFlushRange
-#include <revolution/AI/ai.h> // AICheckInit
-#include <revolution/AX/AXAux.h>
-#include <revolution/AX/AXCL.h>
-#include <revolution/AX/AXOut.h>
+#include <rvl/OS/OSCache.h> // DCFlushRange
+#include <rvl/AI/ai.h> // AICheckInit
+#include <rvl/AX/AXAux.h>
+#include <rvl/AX/AXCL.h>
+#include <rvl/AX/AXOut.h>
 
 #include "nw4r/NW4RAssert.hpp"
 
@@ -245,7 +245,7 @@ void const *AxManager::GetZeroBufferAddress()
 }
 
 void AxManager::RegisterCallback(CallbackListNode *node,
-                                 AXOutCallback *callback)
+                                 AXFrameCallback *callback)
 {
 	ut::AutoInterruptLock lock;
 

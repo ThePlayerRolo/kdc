@@ -36,8 +36,8 @@
 #include "nw4r/ut/ut_Lock.h"
 #include "nw4r/ut/ut_RuntimeTypeInfo.h"
 
-#include <revolution/OS/OSCache.h>
-#include <revolution/DVD/dvd.h>
+#include <rvl/OS/OSCache.h>
+#include <rvl/DVD/dvd.h>
 
 #include "nw4r/NW4RAssert.hpp"
 

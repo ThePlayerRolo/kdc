@@ -13,7 +13,7 @@
 
 #include "nw4r/snd/snd_TaskManager.h"
 
-#include <revolution/OS/OSThread.h>
+#include <rvl/OS/OSThread.h>
 
 #include "nw4r/NW4RAssert.hpp"
 

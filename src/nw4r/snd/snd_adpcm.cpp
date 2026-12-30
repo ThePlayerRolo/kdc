@@ -13,7 +13,7 @@
 
 #include "common.h"
 
-#include <revolution/AX/AXVPB.h> // AXPBADPCM
+#include <rvl/AX/AXVPB.h> // AXPBADPCM
 
 /*******************************************************************************
  * functions

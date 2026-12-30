@@ -15,11 +15,11 @@
 
 #include "nw4r/ut/ut_LinkList.h"
 
-#include <revolution/AI/ai.h> // AIDMACallback
-#include <revolution/AX/AX.h>
-#include <revolution/AX/AXCL.h> // AX_MAX_VOLUME
-#include <revolution/AX/AXAux.h> // AXAuxCallback
-#include <revolution/AX/AXOut.h> // AXOutCallback
+#include <rvl/AI/ai.h> // AIDMACallback
+#include <rvl/AX/AX.h>
+#include <rvl/AX/AXCL.h> // AX_MAX_VOLUME
+#include <rvl/AX/AXAux.h> // AXAuxCallback
+#include <rvl/AX/AXOut.h> // AXFrameCallback
 
 #include "nw4r/NW4RAssert.hpp"
 
@@ -56,7 +56,7 @@ namespace nw4r { namespace snd { namespace detail
 		// members
 		public:
 			ut::LinkListNode	node;		// size 0x08, offset 0x00
-			AXOutCallback		*callback;	// size 0x04, offset 0x08
+			AXFrameCallback		*callback;	// size 0x04, offset 0x08
 		}; // size 0x0c
 
 	// methods
@@ -90,7 +90,7 @@ namespace nw4r { namespace snd { namespace detail
 		                             BiquadFilterCallback const *callback);
 
 		void RegisterCallback(CallbackListNode *node,
-		                      AXOutCallback *callback);
+		                      AXFrameCallback *callback);
 		void UnregisterCallback(CallbackListNode *node);
 
 		bool AppendEffect(AuxBus bus, FxBase *pFx);
@@ -144,7 +144,7 @@ namespace nw4r { namespace snd { namespace detail
 		OutputMode					mOutputMode;							// size 0x04, offset 0x00
 		void						*mZeroBufferAddress;					// size 0x04, offset 0x04
 		CallbackListNode::LinkList	mCallbackList;							// size 0x0c, offset 0x08
-		AXOutCallback				*mNextAxRegisterCallback;				// size 0x04, offset 0x14
+		AXFrameCallback				*mNextAxRegisterCallback;				// size 0x04, offset 0x14
 		bool						mInitialized;							// size 0x01, offset 0x18
 		bool						mUpdateVoicePrioFlag;					// size 0x01, offset 0x19
 		/* 2 bytes padding */

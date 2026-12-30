@@ -18,7 +18,7 @@
 
 #include "nw4r/ut/ut_LinkList.h"
 
-#include <revolution/OS/OSMutex.h>
+#include <rvl/OS/OSMutex.h>
 
 /*******************************************************************************
  * types

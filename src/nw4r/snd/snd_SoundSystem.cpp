@@ -23,10 +23,10 @@
 #include "nw4r/snd/snd_TaskThread.h"
 #include "nw4r/snd/snd_VoiceManager.h"
 
-#include <revolution/OS/OS.h> // OSRegisterVersion
-#include <revolution/AX/AXVPB.h> // AXGetMaxVoices
-#include <revolution/SC/scsystem.h>
-#include <revolution/SC/scapi.h>
+#include <rvl/OS/OS.h> // OSRegisterVersion
+#include <rvl/AX/AXVPB.h> // AXGetMaxVoices
+#include <rvl/SC/scsystem.h>
+#include <rvl/SC/scapi.h>
 
 #include "nw4r/NW4RAssert.hpp"
 

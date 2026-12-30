@@ -17,8 +17,8 @@
 
 #include "nw4r/ut/ut_Lock.h" // ut::AutoInterruptLock
 
-#include <revolution/AX/AXAlloc.h>
-#include <revolution/AX/AXVPB.h>
+#include <rvl/AX/AXAlloc.h>
+#include <rvl/AX/AXVPB.h>
 
 #include "nw4r/NW4RAssert.hpp"
 

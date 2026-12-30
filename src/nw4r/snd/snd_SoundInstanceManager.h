@@ -14,7 +14,7 @@
 #include "nw4r/ut/ut_Lock.h"
 #include "nw4r/ut/ut_algorithm.h"
 
-#include <revolution/OS/OSMutex.h>
+#include <rvl/OS/OSMutex.h>
 
 #include "nw4r/NW4RAssert.hpp"
 
