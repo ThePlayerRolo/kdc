@@ -4,6 +4,7 @@
 #include "scn/step/Component.hpp"
 #include "scn/step/enemy/IState.hpp"
 #include "util/StateChanger.hpp"
+#include "snd/SERequestor.hpp"
 
 // clang-format off
 
@@ -32,7 +33,8 @@ namespace scn { namespace step {
         gobj::FootState* footState();
         util::StateChanger<scn::step::enemy::IState, 256>* stateChanger();
         BrainCtrl* brainCtrl();
-
+        snd::SERequestor* soundSE();
+        snd::SERequestor* soundSEState();
     public:
         /* 0x00 */ Component *mComponent;
     };

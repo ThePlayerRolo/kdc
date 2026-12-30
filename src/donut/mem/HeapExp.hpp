@@ -48,10 +48,8 @@ public:
     /* 0x2C */ s32 mUsingBlockCount;
     /* 0x30 */ bool m_30;
     /* 0x34 */ MEMiHeapHead* m_34;
-    /* 0x38 */ util::PlacementNew<nrel::devkit::heapmap::ExpHeapMapUser> m_38; //TODO: This is most likely a different PlacementNew merged into HeapExp's
-    /* 0x3C */ nrel::devkit::heapmap::ExpHeapMapUser mMapUser;
+    /* 0x38 */ util::PlacementNew<nrel::devkit::heapmap::ExpHeapMapUser> m_38;
     /* 0x48 */ util::PlacementNew<AllocFromTailAllocator> m_48;
-    /* 0x4C */ AllocFromTailAllocator mTailAllocator;
 
 };
 

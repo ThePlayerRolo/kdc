@@ -15,6 +15,14 @@ namespace scn { namespace step { namespace enemy {
 
     void ObjStop::onStopNormalStarted(const ::ostop::Actor& rActor) {
         onStopPowerfulStarted(rActor);
+        mObj.soundSE()->pauseInc();
+        mObj.soundSEState()->pauseInc();
+    }
+
+    void ObjStop::onStopNormalFinished(const ::ostop::Actor& rActor) {
+        mObj.soundSEState()->pauseDec();
+        mObj.soundSE()->pauseDec();
+        onStopPowerfulFinished(rActor);
     }
 
 
