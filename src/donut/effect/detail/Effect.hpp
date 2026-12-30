@@ -1,5 +1,5 @@
-#ifndef DONUT_EFFECT_DETAIL_EFFECT
-#define DONUT_EFFECT_DETAIL_EFFECT
+#ifndef DONUT_EFFECT_DETAIL_EFFECT_HPP
+#define DONUT_EFFECT_DETAIL_EFFECT_HPP
 
 #include "util/PlacementNew.hpp"
 #include "util/ObjList.hpp"
