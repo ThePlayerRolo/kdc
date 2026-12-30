@@ -15,6 +15,11 @@ namespace ostop {
         // NOTE: Is merged into nw4r::snd::detail::AxManager::GetZeroBufferAddress()
         u32 groupBitFlag() const;
 
+        // NOTE: Is merged into mcoll::detail::DetectArg::isPassThroughLand() const
+        bool isSpecial() const;
+        // NOTE: Is merged into mcoll::detail::DetectArg::setIsPassThroughLand(bool)
+        void setIsSpecial(bool isSpecial);
+
         bool isStopped() const;
         bool isStoppedNormal() const;
         bool isStoppedPowerful() const; // unused
@@ -23,13 +28,8 @@ namespace ostop {
         bool isNotStoppedNormal() const; // unused
         bool isNotStoppedPowerful() const; // unused
 
-        // NOTE: Is merged into mcoll::detail::DetectArg::isPassThroughLand() const
-        bool isSpecial() const;
-        // NOTE: Is merged into mcoll::detail::DetectArg::setIsPassThroughLand(bool)
-        void setIsSpecial(bool isSpecial);
-
-        void registerEventReceiver(IActorEventReceiver& rEventReceiver);
-        void unregisterEventReceiver(IActorEventReceiver& rEventReceiver);
+        void registerEventReceiver(IActorEventReceiver& rReceiver);
+        void unregisterEventReceiver(IActorEventReceiver& rReceiver);
 
         void updateIsStop();
     public:

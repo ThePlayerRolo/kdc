@@ -1309,9 +1309,9 @@ config.libs = [
         "progress_category": "donut",
         "objects": [
             Object(NonMatching, "donut/ostop/Actor.cpp", extra_cflags=["-O3,s"]),
-            Object(Matching, "donut/ostop/IActorEventReceiver.cpp", extra_cflags=["-O3,s"]),
+            Object(NonMatching, "donut/ostop/IActorEventReceiver.cpp", extra_cflags=["-O3,s"]),
             Object(NonMatching, "donut/ostop/Manager.cpp", extra_cflags=["-O3,s"]),
-            Object(Matching, "donut/ostop/ReqHandle.cpp", extra_cflags=["-O3,s"]),
+            Object(NonMatching, "donut/ostop/ReqHandle.cpp", extra_cflags=["-O3,s"]),
         ],
     },
     {
@@ -1422,7 +1422,6 @@ config.libs = [
             Object(Equivalent, "donut/scn/step/enemy/Desc.cpp", extra_cflags=["-O3,s"]),
             Object(NonMatching, "donut/scn/step/enemy/Enemy.cpp"),
             Object(Equivalent, "donut/scn/step/enemy/IState.cpp", extra_cflags=["-O3,s"]),
-            Object(NonMatching, "donut/scn/step/enemy/ObjStop.cpp", extra_cflags=["-O3,s"]),
             Object(NonMatching, "donut/scn/step/enemy/Param.cpp", extra_cflags=["-O3,s"]),
             Object(Equivalent, "donut/scn/step/enemy/StateBase.cpp", extra_cflags=["-O3,s"]),
             Object(NonMatching, "donut/scn/step/enemy/SuperStop.cpp"),
@@ -1447,17 +1446,6 @@ config.libs = [
             Object(NonMatching, "donut/scn/step/hero/Guard.cpp"),
             Object(NonMatching, "donut/scn/step/hero/IndiviUtil.cpp", extra_cflags=["-O3"]),
             Object(NonMatching, "donut/scn/step/hero/Invincible.cpp"),
-        ],
-    },
-    {
-        "lib": "scn/step/ostop",
-        "mw_version": config.linker_version,
-        "cflags": cflags_donut,
-        "progress_category": "donut",
-        "objects": [
-            Object(NonMatching, "donut/scn/step/ostop/Actor.cpp", extra_cflags=["-O3,s"]),
-            Object(Matching, "donut/scn/step/ostop/Manager.cpp", extra_cflags=["-O3,s"]),
-            Object(NonMatching, "donut/scn/step/ostop/Requestor.cpp", extra_cflags=["-O3,s"]),
         ],
     },
     {

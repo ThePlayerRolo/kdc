@@ -33,20 +33,20 @@ namespace ostop {
         return addReqInfo(-1, param_1, true);
     }
 
-    bool Manager::isStopped(u32 groupBitFlag) const {
-        return (_A0C & groupBitFlag) != 0;
+    bool Manager::isStopped(u32 param_1) const {
+        return (_A0C & param_1) != 0;
     }
 
-    bool Manager::isStoppedNormal(u32 groupBitFlag) const {
-        return (_A10 & groupBitFlag) != 0;
+    bool Manager::isStoppedNormal(u32 param_1) const {
+        return (_A10 & param_1) != 0;
     }
 
-    bool Manager::isStoppedPowerful(u32 groupBitFlag) const {
-        return (_A14 & groupBitFlag) != 0;
+    bool Manager::isStoppedPowerful(u32 param_1) const {
+        return (_A14 & param_1) != 0;
     }
 
-    bool Manager::isNotStopped(u32 groupBitFlag) const {
-        return isStopped(groupBitFlag) == false;
+    bool Manager::isNotStopped(u32 param_1) const {
+        return isStopped(param_1) == false;
     }
 
 
@@ -74,24 +74,5 @@ namespace ostop {
 
     void Manager::unregisterActor(Actor& rActor) {
         mActors.removeAtIndex(mActors.find(&rActor));
-    }
-
-    ReqHandle Manager::addReqInfo(u32, u32, bool) { }
-
-    bool Manager::isUsingID(u32 id) const {
-        u32 maxIndex = mReqInfos.mEntries;
-        u32 index = indexAtID(id);
-
-        return index != maxIndex;
-    }
-
-    u32 Manager::indexAtID(u32 id) const {
-        for (u32 i = 0; i < mReqInfos.mEntries; i++) {
-            if (id == mReqInfos[i].mId) {
-                return i;
-            }
-        }
-
-        return mReqInfos.mEntries;
     }
 }

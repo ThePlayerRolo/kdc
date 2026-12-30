@@ -11,7 +11,7 @@ namespace ostop {
     class Manager {
     public:
         struct ReqInfo {
-            /* 0x00 */ u32 mId;
+            /* 0x00 */ u32 _0;
             /* 0x04 */ u32 _4;
             /* 0x08 */ u32 _8;
             /* 0x0C */ bool _C;
@@ -28,13 +28,13 @@ namespace ostop {
 
         ReqHandle requestStopPowerful(u32);
 
-        bool isStopped(u32 groupBitFlag) const;
-        bool isStoppedNormal(u32 groupBitFlag) const;
-        bool isStoppedPowerful(u32 groupBitFlag) const;
+        bool isStopped(u32) const;
+        bool isStoppedNormal(u32) const;
+        bool isStoppedPowerful(u32) const;
 
-        bool isNotStopped(u32 groupBitFlag) const;
-        bool isNotStoppedNormal(u32 groupBitFlag) const; // unused
-        bool isNotStoppedPowerful(u32 groupBitFlag) const; // unused
+    bool isNotStopped(u32) const;
+        bool isNotStoppedNormal(u32) const; // unused
+        bool isNotStoppedPowerful(u32) const; // unused
 
         void update(bool);
 

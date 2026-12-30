@@ -12,7 +12,6 @@
 #include "scn/step/hero/Manager.hpp"
 #include "scn/step/map/DataFile.hpp"
 #include "scn/step/spstop/Manager.hpp"
-#include "scn/step/ostop/Manager.hpp"
 #include <hel/common/ScopedPtr.hpp>
 
 // clang-format off
@@ -33,6 +32,10 @@ namespace scn { namespace step {
     }
 
     namespace effect {
+        class Manager { };
+    }
+
+    namespace ostop {
         class Manager { };
     }
 
@@ -140,9 +143,6 @@ public:
     debug::GeneralDrawer* debugGeneralDrawer();
     debug::ObjInfoRepos* debugObjInfoRepos();
 
-    // NOTE: Is merged into scn::challengetitle::Component::commander()
-    ostop::Manager* objStopManager();
-
     // NOTE: Is merged into scn::challengetitle::Component::bgPlate()
     core::MintManager* mintManager();
 private:
@@ -160,7 +160,7 @@ private:
     /* 0x2C */ ScopedPtr<core::AreaOperation> mAreaOperation;
     /* 0x30 */ ScopedPtr<core::BGMController> mBGMController;
     /* 0x34 */ ScopedPtr<core::PauseTrigger> mPauseTrigger;
-    /* 0x38 */ ScopedPtr<ostop::Manager> mObjStopManager;
+    /* 0x38 */ ScopedPtr<ostop::Manager> mOstopManager;
     /* 0x3C */ ScopedPtr<spstop::Manager> mSuperStopManager;
     /* 0x40 */ ScopedPtr<core::PermEffect> mPermEffect;
     /* 0x44 */ ScopedPtr<core::PreLoadReq> mPreLoadReq;

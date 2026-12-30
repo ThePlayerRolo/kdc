@@ -2766,10 +2766,6 @@ donut/scn/step/enemy/Enemy.cpp:
 donut/scn/step/enemy/IState.cpp:
 	.text       start:0x80288D8C end:0x80288D8C
 
-donut/scn/step/enemy/ObjStop.cpp:
-	.text       start:0x8028C02C end:0x8028C248
-	.data       start:0x804726B8 end:0x804726D8
-
 donut/scn/step/enemy/Param.cpp:
 	.text       start:0x8028C248 end:0x8028DA10
 	.data       start:0x804726D8 end:0x80472C18
@@ -2829,15 +2825,6 @@ donut/scn/step/hero/IndiviUtil.cpp:
 
 donut/scn/step/hero/Invincible.cpp:
 	.text       start:0x80342180 end:0x803429D0
-
-donut/scn/step/ostop/Actor.cpp:
-	.text       start:0x803CABBC end:0x803CAC88
-
-donut/scn/step/ostop/Manager.cpp:
-	.text       start:0x803CAC88 end:0x803CAD40
-
-donut/scn/step/ostop/Requestor.cpp:
-	.text       start:0x803CAD40 end:0x803CAF38
 
 donut/scn/step/spstop/Manager.cpp:
 	.text       start:0x803D0B9C end:0x803D0E90
