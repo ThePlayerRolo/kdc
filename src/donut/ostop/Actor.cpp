@@ -46,8 +46,8 @@ namespace ostop {
         return isStoppedPowerful() == false;
     }
 
-    void Actor::registerEventReceiver(IActorEventReceiver& rReceiver) {
-        mEventReceiver = &rReceiver;
+    void Actor::registerEventReceiver(IActorEventReceiver& rEventReceiver) {
+        mEventReceiver = &rEventReceiver;
 
         if (isStoppedNormal()) {
             mEventReceiver->onStopNormalStarted(*this);
@@ -59,7 +59,7 @@ namespace ostop {
 
     }
 
-    void Actor::unregisterEventReceiver(IActorEventReceiver& rReceiver) {
+    void Actor::unregisterEventReceiver(IActorEventReceiver& rEventReceiver) {
         if (isStoppedPowerful()) {
             mEventReceiver->onStopPowerfulFinished(*this);
         }
@@ -99,6 +99,8 @@ namespace ostop {
             }
         }
     }
+
+    //NOTE: All functions below are code merged into others. Refer to the header for more details
 
     u32 Actor::groupBitFlag() const {
         return mGroupBitFlag;

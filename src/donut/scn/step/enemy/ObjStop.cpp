@@ -1,0 +1,21 @@
+#pragma peephole off
+#include "scn/step/enemy/ObjStop.hpp"
+#include "scn/step/enemy/Enemy.hpp"
+
+namespace scn { namespace step { namespace enemy {
+    ObjStop::ObjStop(Enemy& rObj)
+        : mObj(rObj)
+        , mActor(*mObj.comp()->objStopManager(), ostop::GROUP_FLAG_ENEMY) {
+            mActor.registerEventReceiver(*this);
+        }
+
+    ObjStop::~ObjStop() {
+        mActor.unregisterEventReceiver(*this);
+    }
+
+    void ObjStop::onStopNormalStarted(const ::ostop::Actor& rActor) {
+        onStopPowerfulStarted(rActor);
+    }
+
+
+}}}
