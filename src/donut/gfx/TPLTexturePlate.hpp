@@ -22,7 +22,6 @@ namespace gfx {
         void setPos(const hel::math::Vector2& rPosition);
 
         /* 0x00 */ TPLTexture mTPLTexture;
-        /* 0x28 */ s32 m_28;
         /* 0x2C */ GXTexObj mTexObj;
         /* 0x4C */ nw4r::ut::Rect m_4C;
         /* 0x5C */ Mtx mPos;

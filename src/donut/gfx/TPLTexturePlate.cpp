@@ -15,18 +15,6 @@ TPLTexturePlate::TPLTexturePlate(void* pArg1)
     init();
 }
 
-void TPLTexturePlate::init() {
-    mTexObj = mTPLTexture.texObj();
-
-    m_4C.left = 0.5f * -GXGetTexObjWidth(&mTexObj);
-    m_4C.top = 0.5f * GXGetTexObjHeight(&mTexObj);
-    m_4C.right = 0.5f * GXGetTexObjWidth(&mTexObj);
-    m_4C.bottom = 0.5f * -GXGetTexObjHeight(&mTexObj);
-    PSMTXIdentity(mPos);
-    mAlpha = 255;
-    mInited = true;
-}
-
 //The 0xFF may be a cast but idk what cast if so
 void TPLTexturePlate::setAlpha(u8 alpha) {
     mAlpha = alpha & 0xFF;
@@ -39,6 +27,18 @@ void TPLTexturePlate::drawForHomeButtonIcon() const {
 
         drawCore();
     }
+}
+
+void TPLTexturePlate::init() {
+    mTexObj = mTPLTexture.texObj();
+
+    m_4C.left = 0.5f * -GXGetTexObjWidth(&mTexObj);
+    m_4C.top = 0.5f * GXGetTexObjHeight(&mTexObj);
+    m_4C.right = 0.5f * GXGetTexObjWidth(&mTexObj);
+    m_4C.bottom = 0.5f * -GXGetTexObjHeight(&mTexObj);
+    PSMTXIdentity(mPos);
+    mAlpha = 255;
+    mInited = true;
 }
 
 void TPLTexturePlate::drawCore() const {

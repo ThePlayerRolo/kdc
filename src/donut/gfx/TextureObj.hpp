@@ -11,7 +11,6 @@ namespace gfx {
         TextureObj() DECOMP_DONT_INLINE {}
 
         //TODO: This needs to be linked into EasyTex3D
-
         /* 0x8 */ virtual ~TextureObj() DECOMP_DONT_INLINE {}
 
         //TODO: Could this actually be defined in TPLTexture.cpp like the binary says or is it weak?

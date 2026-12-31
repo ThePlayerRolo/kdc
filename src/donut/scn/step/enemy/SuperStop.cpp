@@ -1,43 +1,39 @@
 #include "scn/step/enemy/SuperStop.hpp"
+#include "scn/step/enemy/ObjStop.hpp"
 
 using namespace scn::step::enemy;
 
 SuperStop::SuperStop(Enemy &rEnemy)
+    : mObj(rEnemy)
+    , m_8(false)
 {
-    scn::step::spstop::Manager *pSuperStopManager;
-
-    mEnemy = &rEnemy;
-    m_8 = false;
-
-    pSuperStopManager = mEnemy->mComponent->superStopManager();
-    pSuperStopManager->registerEventReceiver(*this);
+    mObj.comp()->superStopManager()->registerEventReceiver(*this);
 }
 
 SuperStop::~SuperStop()
 {
-    scn::step::spstop::Manager *pSuperStopManager = mEnemy->mComponent->superStopManager();
-    pSuperStopManager->unregisterEventReceiver(*this);
+    mObj.comp()->superStopManager()->unregisterEventReceiver(*this);
 }
 
 void SuperStop::onObjCollReactHit()
 {
-    scn::step::spstop::Manager *pSuperStopManager = mEnemy->mComponent->superStopManager();
-
-    if (pSuperStopManager->isStopped())
+    if (mObj.comp()->superStopManager()->isStopped())
     {
-        // mEnemy->objStop();
+        mObj.objStop()->setSpecial();
+        m_8 = true;
     }
 }
 
-inline void SuperStop::onSuperStopStarted(const scn::step::spstop::Manager &rManager)
+void SuperStop::onSuperStopStarted(const scn::step::spstop::Manager &rManager)
 {
     m_8 = false;
 }
 
 void SuperStop::onSuperStopFinished(const scn::step::spstop::Manager &rManager)
 {
-    if (m_8 == false)
+    if (m_8 != false)
     {
-        // mEnemy->objStop();
+        mObj.objStop()->unsetSpecial();
+        m_8 = false;
     }
 }

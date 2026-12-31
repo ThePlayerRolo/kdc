@@ -256,3 +256,5 @@ bool AppImpl::canSceneUpdate() const {
 
     return !mNANDErrorMenu.isOpened();
 }
+
+font::FontManager::~FontManager() { }

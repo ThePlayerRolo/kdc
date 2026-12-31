@@ -2,29 +2,38 @@
 #define MEM_EXPLICIT_AUTO_DELETE_ARRAY_HPP
 
 #include "hel/common/Array.hpp"
+#include "hel/common/NonCopyable.hpp"
 #include "mem/Memory.hpp"
 
 namespace mem {
 
 template <typename T, size_t S>
-class ExplicitAutoDeleteArray {
+class ExplicitAutoDeleteArray : public hel::common::NonCopyable {
 public:
 
     ExplicitAutoDeleteArray(mem::IAllocator& rAllocator) : mAllocator(rAllocator), mSize(0), mArray() { }
 
     ~ExplicitAutoDeleteArray() {
-        for (; mSize > 0; mSize--) {
-            u32 mSizeMinus1 = mSize - 1;
+        T* curMember;
+        u32 curMemberIdx;
 
-            T* val = mArray[mSizeMinus1];
+        while (mSize > 0) {
+            curMemberIdx = mSize - 1;
 
-            delete val;
+            curMember = mArray[curMemberIdx];
+            mArray[curMemberIdx] = 0;
+            mSize--;
+
+            curMember->~T();
+            mAllocator.allocatorFree(curMember);
         }
     }
 
     T& operator[](size_t index) {
         // Most likely debug stuff stripped
-        if(hel::common::ArrayUtil::RangeCheck(index, mSize)) { s32 stack[6]; }
+        if(hel::common::ArrayUtil::RangeCheck(index, mSize)) {
+            ("Assertion failed.\n");
+        }
 
         return *mArray[index];
     }

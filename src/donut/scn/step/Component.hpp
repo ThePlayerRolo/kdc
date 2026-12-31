@@ -4,6 +4,7 @@
 #include "g3d/ResFileRepository.hpp"
 #include "scn/step/Context.hpp"
 #include "scn/step/core/SphereAccessor.hpp"
+#include "scn/step/core/MintManager.hpp"
 #include "scn/step/debug/GeneralDrawer.hpp"
 #include "scn/step/debug/ObjInfoRepos.hpp"
 #include "scn/step/debug/ShowGrid.hpp"
@@ -11,6 +12,7 @@
 #include "scn/step/hero/Manager.hpp"
 #include "scn/step/map/DataFile.hpp"
 #include "scn/step/spstop/Manager.hpp"
+#include "scn/step/ostop/Manager.hpp"
 #include <hel/common/ScopedPtr.hpp>
 
 // clang-format off
@@ -20,7 +22,6 @@ namespace scn { namespace step {
         class SceneChanger { };
         class G3DRootSet { };
         class AreaLightManager { };
-        class MintManager { };
         class PermSoundSE { };
         class AreaOperation { };
         class BGMController { };
@@ -32,10 +33,6 @@ namespace scn { namespace step {
     }
 
     namespace effect {
-        class Manager { };
-    }
-
-    namespace ostop {
         class Manager { };
     }
 
@@ -142,6 +139,12 @@ public:
     spstop::Manager* superStopManager();
     debug::GeneralDrawer* debugGeneralDrawer();
     debug::ObjInfoRepos* debugObjInfoRepos();
+
+    // NOTE: Is merged into scn::challengetitle::Component::commander()
+    ostop::Manager* objStopManager();
+
+    // NOTE: Is merged into scn::challengetitle::Component::bgPlate()
+    core::MintManager* mintManager();
 private:
     /* 0x00 */ ScopedPtr<Context> mContext;
     /* 0x04 */ ScopedPtr<map::DataFile> mDataFile;
@@ -157,7 +160,7 @@ private:
     /* 0x2C */ ScopedPtr<core::AreaOperation> mAreaOperation;
     /* 0x30 */ ScopedPtr<core::BGMController> mBGMController;
     /* 0x34 */ ScopedPtr<core::PauseTrigger> mPauseTrigger;
-    /* 0x38 */ ScopedPtr<ostop::Manager> mOstopManager;
+    /* 0x38 */ ScopedPtr<ostop::Manager> mObjStopManager;
     /* 0x3C */ ScopedPtr<spstop::Manager> mSuperStopManager;
     /* 0x40 */ ScopedPtr<core::PermEffect> mPermEffect;
     /* 0x44 */ ScopedPtr<core::PreLoadReq> mPreLoadReq;

@@ -4,6 +4,7 @@
 #include "scn/step/Component.hpp"
 #include "scn/step/enemy/IState.hpp"
 #include "util/StateChanger.hpp"
+#include "snd/SERequestor.hpp"
 
 // clang-format off
 
@@ -17,17 +18,29 @@ namespace scn { namespace step {
     }
 
     namespace enemy {
+    class BrainCtrl;
+    class Effect;
+    class ObjStop;
 
     class Enemy {
     public:
         ~Enemy();
 
-        step::chara::Model* model();
+        // NOTE: Is Merged into GKI_getfirst
+        Component* comp();
+        // NOTE: Is merged into GKI_getfirst
+        const Component* comp() const;
+
+        chara::Model* model();
+        Effect* effect();
         gobj::FootState* footState();
         util::StateChanger<scn::step::enemy::IState, 256>* stateChanger();
-
+        BrainCtrl* brainCtrl();
+        snd::SERequestor* soundSE();
+        snd::SERequestor* soundSEState();
+        ObjStop* objStop();
     public:
-        Component *mComponent; 
+        /* 0x00 */ Component *mComponent;
     };
 
 }}};

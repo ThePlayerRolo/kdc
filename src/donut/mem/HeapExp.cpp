@@ -14,19 +14,21 @@ namespace mem {
         , m_34(MEMCreateExpHeapEx(rMemBlock.mStartAddress, rMemBlock.mSize, 0))
         , m_38()
         , m_48()
-        , mTailAllocator(*this)
-        , mMapUser(m_34, nullptr)
     {
-
+        m_48.constuct<HeapExp&>(*this);
+        m_38.constuct<MEMiHeapHead*, const char*>(m_34, mHeapName.str());
     }
 
     //NOTE: Technically matches but will need multiple things to be defined for code merging
     HeapExp::AllocFromTailAllocator::~AllocFromTailAllocator() { }
 
-    //https://decomp.me/scratch/sjM2w
     HeapExp::~HeapExp() {
-        HeapMapUserRepos::Unregister(*(nrel::devikit::heapmap::IHeapMapUser*)&m_38);
-        m_38.destruct();
+        if (m_38.ptr() != nullptr) {
+            // TODO: Probably wrong cast
+            HeapMapUserRepos::Unregister(*(nrel::devikit::heapmap::IHeapMapUser*)m_38.ptr());
+            m_38.destruct();
+        }
+
         m_48.destruct();
         MEMDestroyExpHeap(m_34);
     }

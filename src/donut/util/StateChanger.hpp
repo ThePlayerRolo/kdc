@@ -30,27 +30,26 @@ namespace util {
         /* 0x0C */ StateFactory<IState>* mStateFactory;
     };
 
-    //TODO: This is absolute pain and the worst part is, ITS USED THROUGHOUT ALL OF THE SCN CODE
     template <typename T, int S>
     class StateChanger : public StateChangerBase {
     public:
+        StateChanger() { }
+
         /* 0x08 */ virtual ~StateChanger() { }
 
-        template <typename St, typename B>
-        void setNextState(B) {
+        template <typename St, typename Arg1>
+        void setNextState(Arg1 arg1) {
+            // TODO: Get this to inline properly across functions (should be functionally matching)
             onSetNextStateFactory();
-
-            if (&_10 != nullptr) {
-                _10 = StateFactoryArg1<IState, St, B>(_90);
-            }
-            mStateFactory = &_10;
+            mStateFactory = new (mNextStateFactoryStack) StateFactoryArg1<IState, St, Arg1>(mNextStateStack, arg1);
         }
 
         template <typename St, typename B, typename P>
         void setNextState(B, P);
     public:
-        StateFactory<IState> _10;
-        void* _90;
+        // TODO: Verify these
+        /* 0x10 */ u8 mNextStateFactoryStack[S / 2];
+        /* 0x90 */ u8 mNextStateStack[S];
     };
 }
 
