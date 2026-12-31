@@ -19,44 +19,27 @@ bool Manager::isStopped() const
 
 void Manager::update()
 {
-    u32 index;
-    IEventReceiver *pEventReceiver;
+    if (m_204 == mIsStopped) return;
 
-    if (m_204 != mIsStopped)
-    {
-        mIsStopped = m_204;
-        if (m_204 == false)
-        {
-            for (index = 0; index < mEventReceiver.mEntries; index++)
-            {
-                pEventReceiver = mEventReceiver[index];
-                pEventReceiver->onSuperStopStarted(*this);
-            }
+    mIsStopped = m_204;
+
+    if (m_204) {
+        for (u32 i = 0; i < mEventReceiver.mEntries; i++) {
+            mEventReceiver[i]->onSuperStopStarted(*this);
         }
-        else
-        {
-            for (index = 0; index < mEventReceiver.mEntries; index++)
-            {
-                pEventReceiver = mEventReceiver[index];
-                pEventReceiver->onSuperStopFinished(*this);
-            }
+    } else {
+        for (u32 i = mEventReceiver.mEntries; i > 0; i--) {
+            mEventReceiver[i - 1]->onSuperStopFinished(*this);
         }
     }
-
-    return;
 }
 
 void Manager::registerEventReceiver(IEventReceiver &rEventReceiver)
 {
-    if (mEventReceiver.mEntries != 128)
-    {
-        IEventReceiver *eventReceiver = mEventReceiver.mArray[mEventReceiver.mEntries];
-        *eventReceiver = rEventReceiver;
-        mEventReceiver.mEntries = mEventReceiver.mEntries + 1;
-    }
+    mEventReceiver.add(&rEventReceiver);
 
-    if (mIsStopped != false)
-    {
+    if (mIsStopped) {
+        rEventReceiver.onSuperStopStarted(*this);
     }
 }
 

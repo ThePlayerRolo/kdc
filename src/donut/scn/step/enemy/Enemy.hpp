@@ -20,6 +20,8 @@ namespace scn { namespace step {
     namespace enemy {
     class BrainCtrl;
     class Effect;
+    class ObjStop;
+
     class Enemy {
     public:
         ~Enemy();
@@ -36,6 +38,7 @@ namespace scn { namespace step {
         BrainCtrl* brainCtrl();
         snd::SERequestor* soundSE();
         snd::SERequestor* soundSEState();
+        ObjStop* objStop();
     public:
         /* 0x00 */ Component *mComponent;
     };

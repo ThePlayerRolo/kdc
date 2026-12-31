@@ -1,4 +1,5 @@
 #include "scn/step/enemy/SuperStop.hpp"
+#include "scn/step/enemy/ObjStop.hpp"
 
 using namespace scn::step::enemy;
 
@@ -18,19 +19,21 @@ void SuperStop::onObjCollReactHit()
 {
     if (mObj.comp()->superStopManager()->isStopped())
     {
-        // mEnemy->objStop();
+        mObj.objStop()->setSpecial();
+        m_8 = true;
     }
 }
 
-inline void SuperStop::onSuperStopStarted(const scn::step::spstop::Manager &rManager)
+void SuperStop::onSuperStopStarted(const scn::step::spstop::Manager &rManager)
 {
     m_8 = false;
 }
 
 void SuperStop::onSuperStopFinished(const scn::step::spstop::Manager &rManager)
 {
-    if (m_8 == false)
+    if (m_8 != false)
     {
-        // mEnemy->objStop();
+        mObj.objStop()->unsetSpecial();
+        m_8 = false;
     }
 }

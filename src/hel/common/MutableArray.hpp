@@ -52,10 +52,14 @@ public:
     }
 
     void add(const T& entry) {
-        if (mEntries != S) {
+        if (entries() != S) {
             mArray[mEntries] = entry;
             mEntries++;
         }
+    }
+
+    u32 entries() const {
+        return mEntries;
     }
 public:
     /* 0x0 */ u32 mEntries;

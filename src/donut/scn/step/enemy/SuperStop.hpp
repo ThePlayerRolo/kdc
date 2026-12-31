@@ -14,7 +14,7 @@ public:
     virtual ~SuperStop();
 
     void onObjCollReactHit();
-    virtual inline void onSuperStopStarted(const scn::step::spstop::Manager &rManager);
+    virtual void onSuperStopStarted(const scn::step::spstop::Manager &rManager);
     virtual void onSuperStopFinished(const scn::step::spstop::Manager &rManager);
 private:
     /* 0x4 */ Enemy& mObj;
