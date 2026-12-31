@@ -1,6 +1,8 @@
 #pragma peephole off
 #include "scn/step/enemy/ObjStop.hpp"
 #include "scn/step/enemy/Enemy.hpp"
+#include "scn/step/enemy/Effect.hpp"
+#include "scn/step/chara/Model.hpp"
 
 namespace scn { namespace step { namespace enemy {
     ObjStop::ObjStop(Enemy& rObj)
@@ -25,5 +27,13 @@ namespace scn { namespace step { namespace enemy {
         onStopPowerfulFinished(rActor);
     }
 
+    void ObjStop::onStopPowerfulStarted(const ::ostop::Actor& rActor) {
+        mObj.effect()->onObjStopStarted();
+        mObj.model()->onObjStopStarted();
+    }
 
+    void ObjStop::onStopPowerfulFinished(const ::ostop::Actor& rActor) {
+        mObj.model()->onObjStopFinished();
+        mObj.effect()->onObjStopFinished();
+    }
 }}}

@@ -19,7 +19,7 @@ namespace scn { namespace step {
 
     namespace enemy {
     class BrainCtrl;
-
+    class Effect;
     class Enemy {
     public:
         ~Enemy();
@@ -29,7 +29,8 @@ namespace scn { namespace step {
         // NOTE: Is merged into GKI_getfirst
         const Component* comp() const;
 
-        step::chara::Model* model();
+        chara::Model* model();
+        Effect* effect();
         gobj::FootState* footState();
         util::StateChanger<scn::step::enemy::IState, 256>* stateChanger();
         BrainCtrl* brainCtrl();

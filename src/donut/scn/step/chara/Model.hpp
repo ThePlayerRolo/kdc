@@ -14,8 +14,13 @@ namespace scn { namespace step { namespace chara {
 
         void reqScript(u32);
         bool isAllEnd() const;
-
         gobj::Anim* anim();
+
+        // NOTE: Is merged into scn::step::chara::requestPause()
+        void onObjStopStarted();
+
+        // NOTE: Is merged into scn::step::chara::requestUnpause()
+        void onObjStopFinished();
     public:
         STRUCT_FILL(0x368);
     };

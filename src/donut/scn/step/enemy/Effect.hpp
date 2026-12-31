@@ -1,19 +1,27 @@
 #ifndef DONUT_SCN_STEP_ENEMY_EFFECT_HPP
 #define DONUT_SCN_STEP_ENEMY_EFFECT_HPP
 
-/*
+#include "scn/step/chara/Effect.hpp"
 
-Code folded in file: Effect.o
---> super__Q43scn4step5enemy6EffectFv is duplicated by allocatorAlloc__Q34util17Delegate<Fv_v,64>12DelegateHeapFUll, size = 8
+namespace scn { namespace step {
+    namespace enemy {
 
---> normal__Q43scn4step5enemy6EffectFv is duplicated by collideTarget__Q35mcoll6detail21CollidedDetectionInfoCFv, size = 8
+    class Enemy;
 
---> state__Q43scn4step5enemy6EffectFv is duplicated by intersectPos__Q35mcoll6detail21CollidedDetectionInfoCFv, size = 8
+    class Effect {
+    public:
+        Effect(Enemy& rObj);
 
+        void onObjStopStarted();
+        void onObjStopFinished();
+    public:
+        /* 0x00 */ Enemy& mObj;
+        /* 0x04 */ chara::Effect _4;
+        /* 0x2C */ chara::Effect _2C;
+        /* 0x54 */ chara::Effect _54;
+        /* 0x7C */ chara::Effect _7C;
+    };
 
-*/
-
-
-
+}}};
 
 #endif
